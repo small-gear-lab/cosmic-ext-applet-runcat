@@ -18,3 +18,7 @@ published in menubar_runcat, https://github.com/Kyome22/menubar_runcat (resource
 taken without any change. They are the cat of RunCat, https://kyome.io/runcat/index.html.
   Copyright (c) 2018 Takuto Nakamura, Apache License 2.0 (LICENSE-APACHE), the license of that repository
   (its LICENSE of the time says so, with this copyright line).
+
+The way the settings popup is made in src/app.rs (the surface actions that open and close it) follows the applet example
+of libcosmic, https://github.com/pop-os/libcosmic (examples/applet), under the Mozilla Public License 2.0, the license
+of libcosmic. The program is linked with libcosmic.
