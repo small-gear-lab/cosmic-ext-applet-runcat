@@ -4,5 +4,7 @@
 //! (<https://github.com/win0err/gnome-runcat>). The modules follow the files of that extension.
 
 pub mod cpu;
+pub mod indicator;
 pub mod math;
 pub mod settings;
+pub mod sprites;
