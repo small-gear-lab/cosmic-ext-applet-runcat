@@ -1,0 +1,14 @@
+cosmic-ext-applet-runcat
+Copyright (c) 2026 Small Gear Lab
+Copyright (c) 2026 Marie
+
+This program is licensed under the GNU General Public License, version 3 (see LICENSE), the license of
+RunCat for GNOME Shell, which it follows. RunCat for GNOME Shell does not say whether it is "only" or "or later"
+(its LICENSE is the text of version 3 and nothing more); neither does this program.
+
+This program is derived from the following work and keeps its license:
+
+RunCat for GNOME Shell, https://github.com/win0err/gnome-runcat
+  Copyright (c) Sergei Kolesnikov, GPL-3.0. How the speed of the cat follows the use of the CPU (the sampling of
+  the CPU, the length of one cycle of the frames, the smoothing of the changes) and the settings the program offers
+  are taken from it; the code is written again in Rust for COSMIC's libcosmic.
