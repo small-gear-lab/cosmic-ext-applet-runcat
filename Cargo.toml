@@ -1,0 +1,12 @@
+[package]
+name = "cosmic-ext-applet-runcat"
+version = "0.1.0"
+edition = "2024"
+# libcosmic of COSMIC Epoch 1.12.0 needs a recent compiler: cosmic-comp asks for 1.95, cosmic-session for 1.93.
+rust-version = "1.93"
+license = "GPL-3.0"
+description = "A COSMIC panel applet: a cat that runs faster as the CPU gets busier (after RunCat for GNOME Shell)"
+repository = "https://github.com/small-gear-lab/cosmic-ext-applet-runcat"
+authors = ["marie-222 <289302950+marie-222@users.noreply.github.com>"]
+
+[dependencies]
