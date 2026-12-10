@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=RunCat
+Comment=A cat that runs faster as the CPU gets busier
+Exec=cosmic-ext-applet-runcat
+Terminal=false
+Type=Application
+StartupNotify=true
+NotShowIn=COSMIC
+Icon=io.github.small_gear_lab.CosmicExtAppletRuncat
+Categories=COSMIC
+Keywords=Monitor;CPU;RunCat;Cat;
+X-CosmicApplet=true
+X-CosmicHoverPopup=Auto

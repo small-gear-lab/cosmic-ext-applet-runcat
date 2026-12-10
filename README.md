@@ -7,10 +7,14 @@ Rust for libcosmic.
 ## Status
 
 The logic (how the speed follows the CPU use, the smoothing, the choice of the frame) is a translation of the
-extension, and is tested. The applet draws the cat and the percentage in the panel. The settings (idle threshold,
-what to show, inverted speed, smoothing, the system monitor to open) exist in the code but are not yet reachable
-from the applet: there is no settings popup and nothing is saved. It has not been tried in a running COSMIC
-session yet.
+extension, and is tested. The applet draws the cat and the percentage in the panel; a click opens the settings popup
+(what to show, the idle threshold, inverted speed, smoothing, and a way to the system monitor), and the settings are
+kept with `cosmic-config`. It compiles and passes the checks, but **it has not been tried in a running COSMIC session
+yet**: how it looks in the panel, whether the popup opens where it should, and whether the settings survive a restart
+are not known.
+
+Not translated from the extension: a custom system monitor command (the setting exists in the code and in
+`cosmic-config`, but the popup has no field for it), and the translations of the interface.
 
 ## What it does
 
@@ -27,6 +31,7 @@ against (Wayland, xkbcommon, and the like).
 ```
 cargo build --release
 scripts/check.sh      # fmt, clippy and the tests
+just install          # /usr by default: the program, the entry for the panel, the icon (rootdir= and prefix= change that)
 ```
 
 libcosmic is pinned to the revision that COSMIC Epoch 1.12.0 is built with.
