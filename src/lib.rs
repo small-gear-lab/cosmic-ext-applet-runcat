@@ -5,3 +5,4 @@
 
 pub mod cpu;
 pub mod math;
+pub mod settings;
