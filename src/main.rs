@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0
 
-fn main() {
-    println!("{} {}", env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"));
+mod app;
+
+fn main() -> cosmic::iced::Result {
+    cosmic::applet::run::<app::RunCat>(())
 }

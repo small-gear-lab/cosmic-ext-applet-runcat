@@ -10,3 +10,11 @@ repository = "https://github.com/small-gear-lab/cosmic-ext-applet-runcat"
 authors = ["marie-222 <289302950+marie-222@users.noreply.github.com>"]
 
 [dependencies]
+tokio = { version = "1", features = ["time"] }
+
+# The revision that the components of COSMIC Epoch 1.12.0 are built with (their Cargo.lock).
+[dependencies.libcosmic]
+git = "https://github.com/pop-os/libcosmic"
+rev = "be7937d5c2495d002311709d0e68c3f8f845265a"
+default-features = false
+features = ["applet", "applet-token"]
