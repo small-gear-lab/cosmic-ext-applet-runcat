@@ -9,9 +9,9 @@ Rust for libcosmic.
 The logic (how the speed follows the CPU use, the smoothing, the choice of the frame) is a translation of the
 extension, and is tested. The applet draws the cat and the percentage in the panel; a click opens the settings popup
 (what to show, the idle threshold, inverted speed, smoothing, and a way to the system monitor), and the settings are
-kept with `cosmic-config`. It compiles and passes the checks, but **it has not been tried in a running COSMIC session
-yet**: how it looks in the panel, whether the popup opens where it should, and whether the settings survive a restart
-are not known.
+kept with `cosmic-config`. It compiles, passes the checks, and has been tried in a running COSMIC session (Epoch 1.12.0
+on Ubuntu 26.04, on a real machine): the cat runs in the panel, the popup opens where it should, and the settings are kept
+after a restart.
 
 Not translated from the extension: a custom system monitor command (the setting exists in the code and in
 `cosmic-config`, but the popup has no field for it), and the translations of the interface.
