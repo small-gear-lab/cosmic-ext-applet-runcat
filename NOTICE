@@ -12,3 +12,9 @@ RunCat for GNOME Shell, https://github.com/win0err/gnome-runcat
   Copyright (c) Sergei Kolesnikov, GPL-3.0. How the speed of the cat follows the use of the CPU (the sampling of
   the CPU, the length of one cycle of the frames, the smoothing of the changes) and the settings the program offers
   are taken from it; the code is written again in Rust for COSMIC's libcosmic.
+
+The cat images in res/cat/ (cat_0.svg to cat_4.svg, and cat_sleep.svg) are the SVG files that Takuto Nakamura
+published in menubar_runcat, https://github.com/Kyome22/menubar_runcat (resources/cat/svg/, added in commit 8f97a4d),
+taken without any change. They are the cat of RunCat, https://kyome.io/runcat/index.html.
+  Copyright (c) 2018 Takuto Nakamura, Apache License 2.0 (LICENSE-APACHE), the license of that repository
+  (its LICENSE of the time says so, with this copyright line).
