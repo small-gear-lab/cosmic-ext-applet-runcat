@@ -986,6 +986,7 @@ name = "cosmic-ext-applet-runcat"
 version = "0.1.0"
 dependencies = [
  "libcosmic",
+ "serde",
  "tokio",
 ]
 

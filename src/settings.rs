@@ -2,8 +2,10 @@
 
 //! The settings and their defaults: `constants.js` and `schemas/*.gschema.xml` of RunCat for GNOME Shell.
 
+use serde::{Deserialize, Serialize};
+
 /// What the applet shows (`displayingItemNickToValue`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub enum DisplayingItems {
     CharacterAndPercentage,
     PercentageOnly,
@@ -12,6 +14,19 @@ pub enum DisplayingItems {
 }
 
 impl DisplayingItems {
+    /// In the order of the values of the schema's enum (0, 1, 2).
+    pub const ALL: [Self; 3] = [
+        Self::CharacterAndPercentage,
+        Self::PercentageOnly,
+        Self::CharacterOnly,
+    ];
+
+    /// Its place in [`Self::ALL`].
+    #[must_use]
+    pub fn index(self) -> usize {
+        Self::ALL.iter().position(|&item| item == self).unwrap_or(0)
+    }
+
     #[must_use]
     pub fn character(self) -> bool {
         matches!(self, Self::CharacterAndPercentage | Self::CharacterOnly)
@@ -28,7 +43,8 @@ impl DisplayingItems {
 pub const SYSTEM_MONITOR_COMMAND: &str = "cosmic-monitor";
 
 /// The keys of the schema, with its defaults.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Settings {
     /// `idle-threshold`: below this percentage (0 to 100) of CPU use the cat sleeps.
     pub idle_threshold: u8,
@@ -95,5 +111,13 @@ mod tests {
             ..Settings::default()
         };
         assert_eq!(settings.system_monitor_command(), "htop-in-a-terminal");
+    }
+
+    #[test]
+    fn the_items_are_numbered_as_in_the_schema() {
+        for (index, item) in DisplayingItems::ALL.iter().enumerate() {
+            assert_eq!(item.index(), index);
+        }
+        assert_eq!(DisplayingItems::ALL[2], DisplayingItems::CharacterOnly);
     }
 }
