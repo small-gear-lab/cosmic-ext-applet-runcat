@@ -1,0 +1,8 @@
+# The tests may unwrap, index and panic: a failure there is what they are for.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-panic-in-tests = true
+
+# Names that are not code, for the check of the documentation comments ("..." keeps clippy's own list).
+doc-valid-idents = ["RunCat", "GObject", "GLib", "libcosmic", "GNOME", "COSMIC", "SVG", "systemd", ".."]

@@ -22,12 +22,13 @@ pub struct CpuStats {
 /// `getCpuStatsFallback` and `parseCpuLine`: the line that starts with `cpu` and has nothing after it (the
 /// sum over the CPUs). `user + nice + sys` is the active time, with `idle` it is the total; iowait, irq and the
 /// rest are not counted, as in the extension.
+#[must_use]
 pub fn parse_proc_stat(contents: &str) -> Option<CpuStats> {
     let line = contents
         .lines()
         .filter(|line| line.starts_with("cpu"))
         .find(|line| line.split_whitespace().next() == Some("cpu"))?;
-    let mut values = line.split_whitespace().skip(1).map(|n| n.parse::<u64>());
+    let mut values = line.split_whitespace().skip(1).map(str::parse::<u64>);
     let (user, nice, sys, idle) = (
         values.next()?.ok()?,
         values.next()?.ok()?,
@@ -41,9 +42,10 @@ pub fn parse_proc_stat(contents: &str) -> Option<CpuStats> {
 }
 
 /// The utilization in [0, 1] between two samples; 0 when the counters did not move (or went backwards).
+#[must_use]
 pub fn utilization(previous: CpuStats, current: CpuStats) -> f64 {
-    let active = current.active.wrapping_sub(previous.active) as f64;
-    let total = current.total.wrapping_sub(previous.total) as f64;
+    let active = ticks(current.active.wrapping_sub(previous.active));
+    let total = ticks(current.total.wrapping_sub(previous.total));
     let utilization = active / total.max(MAX_CPU_UTILIZATION);
     if utilization.is_finite() {
         utilization
@@ -52,7 +54,17 @@ pub fn utilization(previous: CpuStats, current: CpuStats) -> f64 {
     }
 }
 
+/// A difference of two counters as a float. Between two samples a few seconds apart it is a few thousand ticks at
+/// the most; a difference beyond `u32` is taken as `u32::MAX`.
+fn ticks(difference: u64) -> f64 {
+    f64::from(u32::try_from(difference).unwrap_or(u32::MAX))
+}
+
 /// Reads `/proc/stat`.
+///
+/// # Errors
+///
+/// When the file cannot be read, or has no line for the sum of the CPUs.
 pub fn read_stats() -> io::Result<CpuStats> {
     let contents = std::fs::read_to_string("/proc/stat")?;
     parse_proc_stat(&contents)

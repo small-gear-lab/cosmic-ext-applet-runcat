@@ -145,8 +145,8 @@ impl cosmic::Application for RunCat {
 
         if self.indicator.settings.displaying_items.character()
             && let Some(frame) = self.indicator.current_frame()
+            && let Some(bytes) = sprites::frames(frame.state).get(frame.index).copied()
         {
-            let bytes = sprites::frames(frame.state)[frame.index];
             let handle = widget::icon::from_svg_bytes(bytes).symbolic(true);
             row = row.push(
                 widget::icon::icon(handle)

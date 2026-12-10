@@ -12,10 +12,12 @@ pub enum DisplayingItems {
 }
 
 impl DisplayingItems {
+    #[must_use]
     pub fn character(self) -> bool {
         matches!(self, Self::CharacterAndPercentage | Self::CharacterOnly)
     }
 
+    #[must_use]
     pub fn percentage(self) -> bool {
         matches!(self, Self::CharacterAndPercentage | Self::PercentageOnly)
     }
@@ -54,6 +56,7 @@ impl Default for Settings {
 
 impl Settings {
     /// `systemMonitorCommand`
+    #[must_use]
     pub fn system_monitor_command(&self) -> &str {
         self.custom_system_monitor
             .as_deref()
@@ -88,7 +91,7 @@ mod tests {
     #[test]
     fn a_custom_system_monitor_replaces_the_default() {
         let settings = Settings {
-            custom_system_monitor: Some("htop-in-a-terminal".to_string()),
+            custom_system_monitor: Some("htop-in-a-terminal".to_owned()),
             ..Settings::default()
         };
         assert_eq!(settings.system_monitor_command(), "htop-in-a-terminal");

@@ -54,6 +54,7 @@ pub struct Indicator {
 }
 
 impl Indicator {
+    #[must_use]
     pub fn new(settings: Settings) -> Self {
         Self {
             settings,
@@ -64,6 +65,7 @@ impl Indicator {
     }
 
     /// `cpuUsage`: in [0, 1] (the property of the extension is limited to that range).
+    #[must_use]
     pub fn cpu_usage(&self) -> f64 {
         self.cpu_usage
     }
@@ -77,6 +79,7 @@ impl Indicator {
     }
 
     /// `characterState`
+    #[must_use]
     pub fn character_state(&self) -> CharacterState {
         if self.settings.invert_speed {
             return CharacterState::Active;
@@ -89,11 +92,13 @@ impl Indicator {
     }
 
     /// `frames`
+    #[must_use]
     pub fn frames(&self) -> &'static [&'static [u8]] {
         sprites::frames(self.character_state())
     }
 
     /// The frame on show (`currentSpriteFrame`).
+    #[must_use]
     pub fn current_frame(&self) -> Option<Frame> {
         self.current
     }
@@ -149,7 +154,8 @@ impl Indicator {
     /// `now_ms` is a monotonic time in milliseconds.
     pub fn show_next_frame(&mut self, now_ms: f64) -> f64 {
         let state = self.character_state();
-        let tick = self.ticker.advance_to(now_ms, sprites::frames(state).len());
+        let frames_count = u32::try_from(sprites::frames(state).len()).unwrap_or(u32::MAX);
+        let tick = self.ticker.advance_to(now_ms, frames_count);
         self.current = Some(Frame {
             state,
             index: tick.index,
@@ -159,8 +165,11 @@ impl Indicator {
 
     /// `formatNumber(cpuUsage)`: a percentage without decimals, rounded half away from zero as `Intl` does.
     /// (The extension lets `Intl` place the sign by locale; this is the form of the C locale.)
+    #[must_use]
     pub fn percentage_text(&self) -> String {
-        format!("{}%", (self.cpu_usage * 100.0).round() as i64)
+        // `round` first (half away from zero, as `Intl` does), then print the whole number: `{:.0}` alone rounds
+        // half to even.
+        format!("{:.0}%", (self.cpu_usage * 100.0).round())
     }
 }
 

@@ -8,6 +8,9 @@ license = "GPL-3.0"
 description = "A COSMIC panel applet: a cat that runs faster as the CPU gets busier (after RunCat for GNOME Shell)"
 repository = "https://github.com/small-gear-lab/cosmic-ext-applet-runcat"
 authors = ["marie-222 <289302950+marie-222@users.noreply.github.com>"]
+readme = "README.md"
+keywords = ["cosmic", "applet", "cpu", "monitor", "runcat"]
+categories = ["gui"]
 
 [dependencies]
 tokio = { version = "1", features = ["time"] }
@@ -18,3 +21,34 @@ git = "https://github.com/pop-os/libcosmic"
 rev = "be7937d5c2495d002311709d0e68c3f8f845265a"
 default-features = false
 features = ["applet", "applet-token"]
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_qualifications = "warn"
+
+# pedantic and cargo as a whole, and the lints of `restriction` that are of use here. CI turns every warning into an
+# error (scripts/check.sh). Where a lint is allowed, the reason is next to it.
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+
+# restriction: things that panic, errors that are thrown away, and a few that make the code say what it means
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+dbg_macro = "warn"
+indexing_slicing = "warn"
+string_slice = "warn"
+let_underscore_must_use = "warn"
+map_err_ignore = "warn"
+clone_on_ref_ptr = "warn"
+str_to_string = "warn"
+if_then_some_else_none = "warn"
+lossy_float_literal = "warn"
+undocumented_unsafe_blocks = "warn"
+allow_attributes_without_reason = "warn"
+
+# libcosmic brings its own versions of many crates; they cannot be unified from here.
+multiple_crate_versions = "allow"

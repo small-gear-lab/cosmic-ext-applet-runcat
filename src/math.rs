@@ -10,6 +10,7 @@ pub const MAX_FRAME_DELTA_MS: f64 = 250.0;
 
 /// The length of one cycle of the frames, in milliseconds, for a CPU utilization in [0, 1]:
 /// 1100 ms when the CPU is idle, 250 ms when it is fully used.
+#[must_use]
 pub fn animation_cycle_duration_ms(cpu_utilization: f64) -> f64 {
     (250.0 + 850.0 * (1.0 - cpu_utilization).powi(2)).ceil()
 }
@@ -39,6 +40,7 @@ impl Default for AnimationTicker {
 }
 
 impl AnimationTicker {
+    #[must_use]
     pub fn new(tau_ms: f64) -> Self {
         Self {
             tau_ms,
@@ -62,8 +64,8 @@ impl AnimationTicker {
     }
 
     /// `advanceTo`: `now_ms` is a monotonic time in milliseconds.
-    pub fn advance_to(&mut self, now_ms: f64, frames_count: usize) -> Tick {
-        let frames = frames_count as f64;
+    pub fn advance_to(&mut self, now_ms: f64, frames_count: u32) -> Tick {
+        let frames = f64::from(frames_count);
         let dt = now_ms - self.last_tick_ms;
         self.last_tick_ms = now_ms;
 
@@ -95,12 +97,13 @@ impl AnimationTicker {
     }
 }
 
-fn sprite_index(phase: f64, frames_count: usize) -> usize {
-    if frames_count > 0 {
-        (phase * frames_count as f64).floor() as usize % frames_count
-    } else {
-        0
-    }
+/// `getSpriteIndex`: the frame at this phase of the cycle, `floor(phase * frames_count)`. It is counted (how many of
+/// the boundaries `1/n, 2/n, ...` the phase has passed) so that no float has to be turned into an integer.
+fn sprite_index(phase: f64, frames_count: u32) -> usize {
+    let position = phase * f64::from(frames_count);
+    (1..frames_count)
+        .take_while(|&boundary| f64::from(boundary) <= position)
+        .count()
 }
 
 #[cfg(test)]

@@ -16,6 +16,7 @@ const RUNNING: [&[u8]; 5] = [
 const SLEEPING: [&[u8]; 1] = [include_bytes!("../res/cat/cat_sleep.svg")];
 
 /// The frames of a state, in the order they are shown.
+#[must_use]
 pub fn frames(state: CharacterState) -> &'static [&'static [u8]] {
     match state {
         CharacterState::Active => &RUNNING,
