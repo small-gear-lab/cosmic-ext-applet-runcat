@@ -17,7 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # libcosmic (the applet toolkit) will need the Wayland and xkbcommon headers: install them here when it is added.
+      # libcosmic's Wayland crates load libwayland at run time, but smithay-client-toolkit's build script asks pkg-config
+      # for xkbcommon: that is the one development package the build needs (tried in a bare Ubuntu 24.04).
+      - run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev
       - run: rustup component add rustfmt clippy
       - uses: Swatinem/rust-cache@v2
       - run: scripts/check.sh
